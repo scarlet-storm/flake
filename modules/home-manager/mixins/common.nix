@@ -9,6 +9,7 @@ let
     home = {
       homeDirectory = lib.mkDefault "/home/${config.home.username}";
       preferXdgDirectories = true;
+      enableNixpkgsReleaseCheck = false;
     };
     programs = {
       atuin = {
