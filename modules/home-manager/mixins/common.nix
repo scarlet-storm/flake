@@ -77,6 +77,7 @@ let
       };
       zellij = {
         enable = true;
+        package = pkgs.zellij-no-terminal;
       };
       zoxide.enable = true;
       zsh.enable = true;

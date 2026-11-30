@@ -63,7 +63,7 @@
     openssl
     rsync
     rclone
-    zellij
+    zellij-no-terminal
   ];
   environment.enableAllTerminfo = false;
   systemd.oomd.enable = lib.mkDefault false;

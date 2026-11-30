@@ -5,4 +5,5 @@
       callPackage = final.callPackage;
       directory = ./wrappers;
     });
+  aliases = (final: prev: import ./aliases.nix { pkgs = final; });
 }

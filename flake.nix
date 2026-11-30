@@ -64,7 +64,11 @@
         "aarch64-linux"
       ];
       forAllSystems = lib.genAttrs systems;
-      secrets = import ./secrets;
+      nixpkgs-overlays = [
+        (final: prev: inputs.self.packages.${prev.stdenv.hostPlatform.system} or { })
+        overlays.wrappers
+        overlays.aliases
+      ];
     in
     {
       ### standard flake outputs ###
@@ -89,10 +93,7 @@
             ./nixpkgs.nix
             {
               networking.hostName = systemName;
-              nixpkgs.overlays = [
-                (final: prev: inputs.self.packages.${prev.stdenv.hostPlatform.system} or { })
-                overlays.wrappers
-              ];
+              nixpkgs.overlays = nixpkgs-overlays;
             }
             modules.nixos.mixins.base
             host
@@ -109,12 +110,9 @@
             pkgs = inputs.nixpkgs.legacyPackages.${system};
             modules = [
               ./nixpkgs.nix
-              { programs.home-manager.enable = true; }
               {
-                nixpkgs.overlays = [
-                  (final: prev: inputs.self.packages.${system})
-                  overlays.wrappers
-                ];
+                programs.home-manager.enable = true;
+                nixpkgs.overlays = nixpkgs-overlays;
               }
               inputs.sops-nix.homeModules.sops
               inputs.plasma-manager.homeModules.plasma-manager
