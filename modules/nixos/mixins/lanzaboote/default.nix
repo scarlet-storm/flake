@@ -15,9 +15,10 @@
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.supportsInitrdSecrets = lib.mkForce true;
   sops.secrets."efi/db.key.pem" = { };
+  sops.secrets."efi/db.cert.pem" = { };
   boot.lanzaboote = {
     enable = true;
-    publicKeyFile = ./db.cert.pem;
+    publicKeyFile = config.sops.secrets."efi/db.cert.pem".path;
     privateKeyFile = config.sops.secrets."efi/db.key.pem".path;
   };
 }
