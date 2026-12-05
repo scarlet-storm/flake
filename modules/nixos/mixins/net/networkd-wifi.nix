@@ -42,7 +42,7 @@
       EnableNetworkConfiguration = false;
       AddressRandomization = "network";
       AddressRandomizationRange = "full";
-      ManagementFrameProtection = 2;
+      ManagementFrameProtection = 1;
     };
     Network = {
       EnableIPv6 = false;
