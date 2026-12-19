@@ -18,7 +18,7 @@ in
     inputs.self.nixosModules.mixins.lanzaboote
     inputs.self.nixosModules.mixins.home-manager
     inputs.self.nixosModules.mixins.desktop.plasma
-    inputs.self.nixosModules.mixins.net.networkd-wifi
+    inputs.self.nixosModules.mixins.net.nm-wifi
     inputs.disko.nixosModules.default
     inputs.self.nixosModules.mixins.steam
     inputs.self.diskoConfigurations.luks-xfs

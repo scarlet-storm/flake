@@ -1,10 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
-  # Use NetworkManager for wifi, since all devices have GUI
   networking.networkmanager = {
     enable = true;
-    # iwd doesn't support mac randomization via NetworkManager
+    # iwd development has stalled
+    ethernet.macAddress = "stable";
     wifi.backend = "wpa_supplicant";
     wifi.scanRandMacAddress = true;
     wifi.macAddress = "stable";
@@ -14,10 +14,20 @@
       "connection.mdns" = 0;
       "connection.dns-over-tls" = 0;
       "connection.stable-id" = "\${CONNECTION}-\${BOOT}-\${DEVICE}";
-      "ipv6.ip6-privacy" = 2;
-      "ipv6.addr-gen-mode" = "stable-privacy";
       "ipv4.dhcp-client-id" = "stable";
       "ipv4.dhcp-send-hostname" = 0;
+      "ipv6.ip6-privacy" = 2;
+      "ipv6.addr-gen-mode" = "stable-privacy";
+      "ipv6.dhcp-send-hostname" = 0;
+      "ipv6.dhcp-duid" = "stable-uuid";
+      "ipv6.dhcp-iaid" = "stable";
+    };
+    settings = {
+      "connection-ethernet" = {
+        "match-device" = "type:ethernet";
+        "connection.stable-id" = "\${MAC}";
+      };
     };
   };
+  environment.systemPackages = [ pkgs.iw ];
 }

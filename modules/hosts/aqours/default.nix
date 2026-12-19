@@ -15,7 +15,7 @@ in
     inputs.self.nixosModules.mixins.hardware.gpu.nvidia
     inputs.self.nixosModules.mixins.lanzaboote
     inputs.self.nixosModules.mixins.desktop.plasma
-    inputs.self.nixosModules.mixins.net.networkd-wifi
+    inputs.self.nixosModules.mixins.net.nm-wifi
     inputs.self.nixosModules.mixins.qemu
     inputs.disko.nixosModules.default
     inputs.self.diskoConfigurations.luks-btrfs
