@@ -2,7 +2,6 @@
   imports = [
     inputs.self.homeModules.mixins.common
     inputs.self.homeModules.mixins.firefox
-    ./rclone.nix
   ];
   home = {
     username = "violet";
