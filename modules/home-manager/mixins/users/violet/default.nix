@@ -48,7 +48,7 @@
           mkdir -p $HOME/Games
         '';
       } heroic)
-      (anki.withAddons (with pkgs.ankiAddons; [ anki-connect ]))
+      anki-bin
     ]
   );
   home.file = {

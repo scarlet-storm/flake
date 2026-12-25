@@ -21,7 +21,6 @@
     kdePackages.ksvg
     kdePackages.skanlite
     libreoffice-qt
-    unar # ark rar plugin
   ];
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   programs.kdeconnect.enable = true;
