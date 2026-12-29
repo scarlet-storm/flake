@@ -29,10 +29,10 @@
     #     IgnoreCarrierLoss = "10s";
     #     MulticastDNS = false;
     #   };
-      dhcpV4Config = {
-        Anonymize = "yes";
-      };
-    };
+    #   dhcpV4Config = {
+    #     Anonymize = "yes";
+    #   };
+    # };
   };
   systemd.network.wait-online.anyInterface = true;
   # iwd development has stalled

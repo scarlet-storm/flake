@@ -25,13 +25,7 @@ in
   ++ map (user: inputs.self.nixosModules.mixins.users.${user}) users;
   boot.kernelPackages = pkgs.linuxPackages_latest;
   disko.devices.disk.root.device = "/dev/disk/by-path/pci-0000:09:00.0-nvme-1";
-  programs.virt-manager.enable = true;
   hardware.bluetooth.enable = true;
-  services.OpenLinkHub.package = pkgs.OpenLinkHub.override {
-    withNvidia = true;
-    nvidiaPackage = config.hardware.nvidia.package;
-  };
-  services.OpenLinkHub.enable = true;
   # services.hardware.openrgb.enable = true;
   # services.hardware.openrgb.package = pkgs.openrgb.overrideAttrs (prevAttrs: {
   #   version = "20241110";
@@ -48,15 +42,12 @@ in
   #   '';
   #   nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ pkgs.git ];
   # });
-  services.nixseparatedebuginfod2.enable = true;
   systemd.network.networks."90-lan".networkConfig.MulticastDNS = true;
-  services.hardware.bolt.enable = true;
   virtualisation.podman.enable = true;
   environment.systemPackages = with pkgs; [ distrobox ];
   systemd.services.systemd-homed.environment = {
     "SYSTEMD_HOMEWORK_PATH" = "${systemd-homework}/lib/systemd/systemd-homework";
   };
-  services.homed.enable = true;
   networking.firewall.allowedTCPPorts = [ 24800 ]; # input-leap
   system.stateVersion = "24.11";
   systemd.oomd.enable = true;
@@ -66,4 +57,32 @@ in
   boot.extraModprobeConfig = ''
     options btusb enable_autosuspend=N
   '';
+  programs = {
+    virt-manager.enable = true;
+  };
+  services = {
+    hardware = {
+      bolt.enable = true;
+    };
+    homed.enable = true;
+    nixseparatedebuginfod2.enable = true;
+    udev.packages = [
+      (pkgs.writeTextFile {
+        name = "webhid-rules";
+        destination = "/lib/udev/rules.d/60-webhid.rules";
+        text = ''
+          # Razer Viper V4 Pro & dongle
+          KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e5", MODE="0660", TAG+="uaccess"
+          KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e6", MODE="0660", TAG+="uaccess"
+        '';
+      })
+    ];
+    OpenLinkHub = {
+      enable = true;
+      package = pkgs.OpenLinkHub.override {
+        withNvidia = true;
+        nvidiaPackage = config.hardware.nvidia.package;
+      };
+    };
+  };
 }

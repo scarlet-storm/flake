@@ -16,6 +16,9 @@ in
   sops.age.keyFile = lib.mkForce "${config.home.homeDirectory}/.local/share/sops-nix/key.txt";
   programs.plasma.workspace.wallpaper = "${pkgs.wallpapers.sifas.cards.f1KanataIdolized}";
   programs.plasma.configFile.kdeglobals.General.AccentColor = "166,100,160";
+  programs = {
+    chromium.enable = true;
+  };
   sops.secrets."services/syncthing/devices/aqours/key" = { inherit sopsFile; };
   sops.secrets."services/syncthing/devices/aqours/cert" = { inherit sopsFile; };
   services.syncthing = {
