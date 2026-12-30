@@ -23,9 +23,19 @@ in
     inputs.self.nixosModules.services.OpenLinkHub
   ]
   ++ map (user: inputs.self.nixosModules.mixins.users.${user}) users;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
   disko.devices.disk.root.device = "/dev/disk/by-path/pci-0000:09:00.0-nvme-1";
-  hardware.bluetooth.enable = true;
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+    kernelParams = [ "split_lock_detect=off" ];
+    kernelModules = [ "ntsync" ];
+    extraModprobeConfig = ''
+      options btusb enable_autosuspend=N
+    '';
+  };
+  hardware = {
+    bluetooth.enable = true;
+    keyboard.qmk.enable = true;
+  };
   # services.hardware.openrgb.enable = true;
   # services.hardware.openrgb.package = pkgs.openrgb.overrideAttrs (prevAttrs: {
   #   version = "20241110";
@@ -42,21 +52,7 @@ in
   #   '';
   #   nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ pkgs.git ];
   # });
-  systemd.network.networks."90-lan".networkConfig.MulticastDNS = true;
-  virtualisation.podman.enable = true;
-  environment.systemPackages = with pkgs; [ distrobox ];
-  systemd.services.systemd-homed.environment = {
-    "SYSTEMD_HOMEWORK_PATH" = "${systemd-homework}/lib/systemd/systemd-homework";
-  };
   networking.firewall.allowedTCPPorts = [ 24800 ]; # input-leap
-  system.stateVersion = "24.11";
-  systemd.oomd.enable = true;
-  systemd.oomd.enableRootSlice = true;
-  boot.kernelParams = [ "split_lock_detect=off" ];
-  boot.kernelModules = [ "ntsync" ];
-  boot.extraModprobeConfig = ''
-    options btusb enable_autosuspend=N
-  '';
   programs = {
     virt-manager.enable = true;
   };
@@ -85,4 +81,18 @@ in
       };
     };
   };
+  systemd = {
+    oomd = {
+      enable = true;
+      enableRootSlice = true;
+    };
+    services = {
+      systemd-homed.environment = {
+        "SYSTEMD_HOMEWORK_PATH" = "${systemd-homework}/lib/systemd/systemd-homework";
+      };
+    };
+  };
+  virtualisation.podman.enable = true;
+
+  system.stateVersion = "24.11";
 }
