@@ -26,6 +26,7 @@
       "connection-ethernet" = {
         "match-device" = "type:ethernet";
         "connection.stable-id" = "\${MAC}";
+        "connection.mdns" = 2;
       };
     };
   };
